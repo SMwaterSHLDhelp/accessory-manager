@@ -1,0 +1,10 @@
+/target
+/dist
+/AppDir
+*.AppImage
+*.AppImage.zsync
+.idea
+.vscode
+*.swp
+*~
+.DS_Store

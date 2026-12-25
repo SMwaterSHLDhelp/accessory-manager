@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Accessory Manager
+Comment=Manage hardware accessories that lack native Linux software
+Exec=accessory-manager
+Icon=accessory-manager
+Terminal=false
+Categories=Utility;
+Keywords=logitech;scuf;hid;controller;mouse;
+StartupNotify=true
