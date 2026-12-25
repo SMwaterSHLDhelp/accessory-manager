@@ -15,12 +15,9 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # Use the branch name. A raw commit SHA is treated as a branch/tag
-          # pattern by checkout@v4 and fails to fetch. The PR head branch also
-          # avoids a race on refs/pull/N/merge right after the PR opens.
-          ref: ${{ github.head_ref || github.ref_name }}
+        # v7 detects SHA-256 repositories. checkout@v4 initializes SHA-1 and
+        # then fails to fetch this repo (`mismatched algorithms`).
+        uses: actions/checkout@v7
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
