@@ -17,9 +17,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # Check out the PR head directly. The default merge ref can lag
-          # behind PR creation and fail with "couldn't find remote ref".
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Use the branch name. A raw commit SHA is treated as a branch/tag
+          # pattern by checkout@v4 and fails to fetch. The PR head branch also
+          # avoids a race on refs/pull/N/merge right after the PR opens.
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
