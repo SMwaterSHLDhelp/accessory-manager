@@ -1,6 +1,7 @@
 use std::env;
 
 use accessory_manager::runtime::Runtime;
+use accessory_manager::tray::init_tray;
 use accessory_manager::ui::AccessoryApp;
 
 fn main() -> eframe::Result<()> {
@@ -19,7 +20,7 @@ fn main() -> eframe::Result<()> {
         std::process::exit(1);
     });
 
-    let _tray = maybe_tray();
+    let _tray = init_tray();
 
     let mut viewport = eframe::egui::ViewportBuilder::default()
         .with_inner_size([1180.0, 760.0])
@@ -42,21 +43,4 @@ fn main() -> eframe::Result<()> {
             Ok(Box::new(AccessoryApp::new(runtime, background)))
         }),
     )
-}
-
-fn maybe_tray() -> Option<tray_icon::TrayIcon> {
-    // tray-icon talks to GTK/AppIndicator; skip cleanly when the desktop has no tray host.
-    let icon = tray_icon_image()?;
-    tray_icon::TrayIconBuilder::new()
-        .with_tooltip("Accessory Manager")
-        .with_icon(icon)
-        .build()
-        .ok()
-}
-
-fn tray_icon_image() -> Option<tray_icon::Icon> {
-    let png = include_bytes!("../packaging/accessory-manager.png");
-    let image = image::load_from_memory(png).ok()?.into_rgba8();
-    let (w, h) = image.dimensions();
-    tray_icon::Icon::from_rgba(image.into_raw(), w, h).ok()
 }

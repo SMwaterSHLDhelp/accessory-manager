@@ -9,6 +9,7 @@ pub mod plugin;
 pub mod plugins;
 pub mod profiles;
 pub mod runtime;
+pub mod tray;
 pub mod ui;
 
 pub use error::{AccessoryError, Result};
