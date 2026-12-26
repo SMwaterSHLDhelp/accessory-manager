@@ -54,7 +54,7 @@ cargo test --locked --all-targets
 ./scripts/build-appimage.sh
 ```
 
-The script runs the test suite, builds the release binary, bundles shared libraries with linuxdeploy, and writes `dist/Accessory_Manager-<version>-x86_64.AppImage`.
+The script runs the test suite, builds the release binary, bundles application libraries with linuxdeploy, strips host GLib/GL/X11/Wayland libraries so the AppImage uses the distro copies, and writes `dist/Accessory_Manager-<version>-x86_64.AppImage`.
 
 CI (`.github/workflows/build-appimage.yml`) runs the same tests, uploads the AppImage as a workflow artifact, and attaches it to GitHub Releases for `v*` tags.
 

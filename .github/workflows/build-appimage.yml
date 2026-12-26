@@ -52,12 +52,12 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Accessory_Manager-x86_64.AppImage
-          path: dist/*.AppImage
+          path: dist/Accessory_Manager-*.AppImage
           if-no-files-found: error
 
       - name: Attach AppImage to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.AppImage
+          files: dist/Accessory_Manager-*.AppImage
           fail_on_unmatched_files: true
